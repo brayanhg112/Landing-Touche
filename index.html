@@ -71,21 +71,21 @@
                 {
                     "@type": "Offer",
                     "itemOffered": {
-                        "@type": "Product",
+                        "@type": "Service",
                         "name": "Perfumería a base de aceite"
                     }
                 },
                 {
                     "@type": "Offer",
                     "itemOffered": {
-                        "@type": "Product",
+                        "@type": "Service",
                         "name": "Perfumería 1:1 seleccionada"
                     }
                 },
                 {
                     "@type": "Offer",
                     "itemOffered": {
-                        "@type": "Product",
+                        "@type": "Service",
                         "name": "Decants"
                     }
                 },
@@ -271,6 +271,7 @@
 
         /* ═══ FLOATING GLASSMORPHISM NAV ═══ */
         .glass-nav {
+            top: calc(var(--sorteo-banner-h, 40px) + 12px);
             background: rgba(13, 11, 16, 0.6);
             backdrop-filter: blur(24px) saturate(1.6);
             -webkit-backdrop-filter: blur(24px) saturate(1.6);
@@ -282,7 +283,7 @@
         .glass-nav.scrolled {
             background: rgba(13, 11, 16, 0.92);
             box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-            top: 0.75rem;
+            top: calc(var(--sorteo-banner-h, 40px) + 6px);
         }
 
         /* ═══ HERO VIDEO BG ═══ */
@@ -486,9 +487,18 @@
 
 <body class="overflow-x-hidden w-full bg-tailored-deep text-white font-sans antialiased">
 
+    <!-- ═══ CINTILLO SUPERIOR SORTEO 2K ═══ -->
+    <button id="sorteo-banner" type="button" onclick="openSommelierModal()"
+        aria-label="Participar en el Sorteo 2K abriendo el test del Sommelier"
+        class="fixed top-0 left-0 right-0 z-[55] w-full bg-[#0D0B10]/95 backdrop-blur-md border-b border-gold/25 px-3 sm:px-6 py-2 flex items-center justify-center text-center cursor-pointer hover:bg-[#15131B] hover:border-gold/45 transition-colors duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.45)] group">
+        <span class="text-[11px] sm:text-xs font-medium tracking-wide text-gold-light group-hover:text-gold-shimmer transition-colors leading-snug">
+            🎁 <strong class="font-bold text-gold-shimmer">SORTEO 2K</strong> <span class="text-white/80">(Sincelejo y Colosó)</span> <span class="text-gold/60">·</span> <span class="text-gold-light">Haz tu test del Sommelier para participar</span> <span class="inline-block transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+        </span>
+    </button>
+
     <!-- ═══ FLOATING GLASSMORPHISM NAVIGATION ═══ -->
     <header id="glass-header"
-        class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[96%] max-w-6xl glass-nav rounded-2xl px-5 py-3 flex items-center justify-between transition-all duration-500">
+        class="fixed left-1/2 -translate-x-1/2 z-50 w-[96%] max-w-6xl glass-nav rounded-2xl px-5 py-3 flex items-center justify-between transition-all duration-500">
         <!-- Navbar: Isotipo + Nombre Institucional -->
         <a href="#" class="flex items-center gap-3 md:gap-4 flex-shrink-0 group">
             <!-- La botella sola (logo-navbar.png) -->
@@ -557,7 +567,7 @@
 
             <!-- Contenido Central del Hero (Layout Asimétrico) -->
             <div
-                class="relative z-20 max-w-7xl mx-auto px-6 w-full pt-32 lg:pt-40 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                class="relative z-20 max-w-7xl mx-auto px-6 w-full pt-36 sm:pt-40 lg:pt-44 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
                 <!-- COLUMNA IZQUIERDA: Textos y CTA -->
                 <div class="col-span-1 lg:col-span-7 flex flex-col items-start text-left text-white fade-up">
@@ -1760,7 +1770,7 @@
 
     <!-- MODAL SOMMELIER (iframe) -->
     <div id="bot-modal"
-        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-noir/95 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+        class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-noir/95 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
         <div class="relative w-full max-w-4xl h-[90vh] bg-canvas rounded-[2.5rem] shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col"
             id="bot-modal-content">
             <div class="px-6 py-4 border-b border-canvas-border flex justify-between items-center bg-white">
@@ -1774,7 +1784,9 @@
                 </button>
             </div>
             <div class="flex-grow w-full relative">
-                <iframe src="https://touche-bot-v2.vercel.app/" class="w-full h-full border-0 absolute inset-0"
+                <iframe src="https://touche-bot-v2.vercel.app/"
+                    allow="clipboard-write; autoplay"
+                    class="w-full h-full border-0 absolute inset-0"
                     title="Sommelier Touché"></iframe>
             </div>
         </div>
@@ -2192,7 +2204,19 @@
             // Iniciar Laboratorio
             setTimeout(initLab, 300);
 
-            // Floating Header Glassmorphism Scroll Effect
+            // Floating Header Glassmorphism Scroll Effect + Offset bajo Cintillo Sorteo 2K
+            const sorteoBanner = document.getElementById('sorteo-banner');
+            const syncSorteoOffset = () => {
+                if (!sorteoBanner) return;
+                document.documentElement.style.setProperty('--sorteo-banner-h', `${sorteoBanner.offsetHeight}px`);
+            };
+            syncSorteoOffset();
+            if (sorteoBanner && 'ResizeObserver' in window) {
+                new ResizeObserver(syncSorteoOffset).observe(sorteoBanner);
+            } else {
+                window.addEventListener('resize', syncSorteoOffset, { passive: true });
+            }
+
             const glassHeader = document.getElementById('glass-header');
             if (glassHeader) {
                 const handleHeaderScroll = () => {
@@ -2204,6 +2228,12 @@
                 };
                 window.addEventListener('scroll', handleHeaderScroll, { passive: true });
                 handleHeaderScroll();
+            }
+
+            // Apertura directa del Sommelier por enlace (?sommelier=1)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('sommelier') === '1') {
+                openSommelierModal();
             }
         });
 
