@@ -2,6 +2,14 @@
 <html lang="es" class="scroll-smooth overflow-x-hidden">
 
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YZL9P9550E"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YZL9P9550E');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
@@ -523,6 +531,7 @@
                 class="hover:text-gold transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all after:duration-300">Reseñas</a>
             <a href="https://drive.google.com/drive/folders/1YULOX4W95_ndlKqxqPP1EMRFpr3rfuM_?usp=drive_link"
                 target="_blank" rel="noopener noreferrer"
+                data-ga-event="catalogo_drive_click"
                 class="hover:text-gold transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all after:duration-300 whitespace-nowrap">Entrega
                 Inmediata</a>
             <span class="w-px h-4 bg-white/10"></span>
@@ -539,6 +548,7 @@
         <!-- CTA -->
         <div class="flex items-center gap-3">
             <a href="https://wa.me/573145892537" target="_blank" rel="noopener noreferrer"
+                data-wa-origin="navbar"
                 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-white text-[10px] sm:text-xs font-bold tracking-wider uppercase hover:bg-tailored-accent hover:border-tailored-accent transition-all duration-300 active:scale-95">
                 <span
                     class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_6px_rgba(16,185,129,0.6)]"></span>
@@ -567,7 +577,7 @@
 
             <!-- Contenido Central del Hero (Layout Asimétrico) -->
             <div
-                class="relative z-20 max-w-7xl mx-auto px-6 w-full pt-36 sm:pt-40 lg:pt-44 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                class="relative z-20 max-w-7xl mx-auto px-6 w-full pt-44 sm:pt-48 lg:pt-48 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
                 <!-- COLUMNA IZQUIERDA: Textos y CTA -->
                 <div class="col-span-1 lg:col-span-7 flex flex-col items-start text-left text-white fade-up">
@@ -623,6 +633,7 @@
                         </button>
                         <a href="https://drive.google.com/drive/folders/1YULOX4W95_ndlKqxqPP1EMRFpr3rfuM_?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
+                            data-ga-event="catalogo_drive_click"
                             class="px-6 py-4 sm:px-7 sm:py-5 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 hover:border-white/35 backdrop-blur-md text-white/90 hover:text-white font-bold text-[11px] sm:text-xs tracking-widest uppercase transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 group whitespace-nowrap">
                             <span>CATÁLOGO ENTREGA INMEDIATA</span>
                             <span class="text-gold-light transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
@@ -729,6 +740,7 @@
                                 <a id="card-wa"
                                     href="https://wa.me/573145892537?text=Hola,%20me%20gustar%C3%ADa%20adquirir%20el%20Frasco%20Personal%20de%2030ml%20por%20$14.000."
                                     target="_blank" rel="noopener noreferrer"
+                                    data-wa-origin="hero"
                                     class="cta-primary px-5 py-2.5 bg-gradient-to-r from-tailored-accent to-tailored-royal hover:from-gold hover:to-gold-dark hover:text-noir text-white rounded-lg text-[10px] font-black uppercase tracking-wider transition-all duration-300 active:scale-95 flex items-center gap-2 shadow-[0_0_20px_rgba(109,40,217,0.4)] border border-white/10">
                                     LO QUIERO
                                 </a>
@@ -1438,6 +1450,7 @@
                     </div>
                     <a href="https://wa.me/573145892537?text=Hola,%20estoy%20listo%20para%20encontrar%20mi%20firma%20olfativa"
                         target="_blank"
+                        data-wa-origin="resenas"
                         class="inline-flex items-center gap-3 bg-noir text-white px-8 py-4 rounded-full font-black text-xs uppercase tracking-widest hover:bg-neutral-800 transition-all active:scale-95 shadow-luxury">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         HABLAR CON MI SOMMELIER AHORA
@@ -1740,6 +1753,7 @@
                         class="hover:text-white transition-colors">Instagram</a>
                     <a href="#diagnostico" class="hover:text-white transition-colors">Diagnóstico</a>
                     <a href="https://wa.me/573145892537" target="_blank"
+                        data-wa-origin="footer"
                         class="hover:text-white transition-colors">WhatsApp</a>
                 </div>
             </div>
@@ -1819,7 +1833,18 @@
         const bodyRec = document.getElementById('quick-rec-body');
         const footerRec = document.getElementById('quick-rec-footer');
 
+        function trackGaEvent(eventName, params) {
+            if (typeof gtag === 'function') {
+                if (params && typeof params === 'object') {
+                    gtag('event', eventName, params);
+                } else {
+                    gtag('event', eventName);
+                }
+            }
+        }
+
         function openSommelierModal() {
+            trackGaEvent('sommelier_start');
             botIframe.src = "https://touche-bot-v2.vercel.app/";
             modalBot.classList.remove('hidden');
             requestAnimationFrame(() => {
@@ -1982,7 +2007,7 @@
 
             const generoBuscado = activeGender === 'hombre' ? 'para hombre' : 'para mujer';
             const wpText = encodeURIComponent(`Hola! Vi la ficha de ${data.name} en la página. Me interesa muchísimo una fragancia ${generoBuscado}. ¿Tienen disponibilidad y qué precio tiene?`);
-            footerRec.innerHTML = `<a href="https://wa.me/573145892537?text=${wpText}" target="_blank" class="cta-primary w-full max-w-md mx-auto bg-noir text-white py-4 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 shadow-luxury border border-gold/30"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>LO QUIERO · HABLAR CON ASESOR</a>`;
+            footerRec.innerHTML = `<a href="https://wa.me/573145892537?text=${wpText}" target="_blank" data-wa-origin="ficha_tecnica" class="cta-primary w-full max-w-md mx-auto bg-noir text-white py-4 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 shadow-luxury border border-gold/30"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>LO QUIERO · HABLAR CON ASESOR</a>`;
         }
 
         modalBot.addEventListener('click', e => { if (e.target === modalBot) closeSommelierModal(); });
@@ -2152,7 +2177,7 @@
             const wpMessage = encodeURIComponent(`*Hola Brian!* Hice la alquimia en la web y busco mi fragancia perfecta. Este es mi ADN:\n\n1. ${selectedIngredients[0]}\n2. ${selectedIngredients[1]}\n3. ${selectedIngredients[2]}\n4. ${selectedIngredients[3]}\n\n¿Qué perfume exclusivo tienes para este perfil?`);
 
             wpContainer.innerHTML = `
-                <a href="https://wa.me/573145892537?text=${wpMessage}" target="_blank" class="w-full inline-flex items-center justify-center gap-3 bg-white text-noir py-4 rounded-full font-black text-xs md:text-sm uppercase tracking-widest hover:bg-neutral-200 transition-all active:scale-95 shadow-[0_10px_30px_rgba(255,255,255,0.2)] group">
+                <a href="https://wa.me/573145892537?text=${wpMessage}" target="_blank" data-wa-origin="laboratorio" class="w-full inline-flex items-center justify-center gap-3 bg-white text-noir py-4 rounded-full font-black text-xs md:text-sm uppercase tracking-widest hover:bg-neutral-200 transition-all active:scale-95 shadow-[0_10px_30px_rgba(255,255,255,0.2)] group">
                     HABLAR CON EL SOMMELIER
                     <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </a>
@@ -2235,6 +2260,38 @@
             if (urlParams.get('sommelier') === '1') {
                 openSommelierModal();
             }
+
+            // Tracking GA4 centralizado (WhatsApp, Catálogo Drive y eventos postMessage desde Sommelier iframe)
+            document.addEventListener('click', (event) => {
+                const target = event.target instanceof Element ? event.target : null;
+                if (!target) return;
+
+                const gaTrigger = target.closest('[data-ga-event]');
+                if (gaTrigger) {
+                    trackGaEvent(gaTrigger.getAttribute('data-ga-event'));
+                }
+
+                const waLink = target.closest('a[href*="wa.me"]');
+                if (waLink) {
+                    trackGaEvent('whatsapp_click', {
+                        origen: waLink.getAttribute('data-wa-origin') || 'landing'
+                    });
+                }
+            });
+
+            const ALLOWED_SOMMELIER_ORIGINS = new Set(['https://touche-bot-v2.vercel.app']);
+            const ALLOWED_IFRAME_EVENTS = new Set(['sommelier_complete', 'sorteo_copy_result', 'whatsapp_click']);
+            window.addEventListener('message', (event) => {
+                const isLocalDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+                if (!ALLOWED_SOMMELIER_ORIGINS.has(event.origin) && !(isLocalDev && event.origin.startsWith('http://localhost'))) {
+                    return;
+                }
+                const payload = event.data;
+                if (!payload || payload.source !== 'touche-sommelier' || !ALLOWED_IFRAME_EVENTS.has(payload.event)) {
+                    return;
+                }
+                trackGaEvent(payload.event, payload.params);
+            });
         });
 
         // ACORDEÓN (FAQ)
